@@ -161,12 +161,10 @@ ultimo_anio = exchange[exchange["date"] >= exchange["date"].max() - pd.Timedelta
 ultimo_anio = ultimo_anio[ultimo_anio["currency"].isin(["PEN", "EUR", "GBP", "BRL"])]
 
 # Normalizar al primer valor para comparar variaciones porcentuales
-def normalizar(grupo: pd.DataFrame) -> pd.DataFrame:
-    grupo = grupo.sort_values("date").copy()
-    grupo["indice_100"] = grupo["rate"] / grupo["rate"].iloc[0] * 100
-    return grupo
-
-ultimo_anio_norm = ultimo_anio.groupby("currency", group_keys=False).apply(normalizar)
+ultimo_anio = ultimo_anio.sort_values(["currency", "date"]).copy()
+primer_valor = ultimo_anio.groupby("currency")["rate"].transform("first")
+ultimo_anio["indice_100"] = ultimo_anio["rate"] / primer_valor * 100
+ultimo_anio_norm = ultimo_anio
 
 fig_volat = px.line(
     ultimo_anio_norm,
