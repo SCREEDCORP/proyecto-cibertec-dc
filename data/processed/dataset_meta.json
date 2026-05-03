@@ -1,0 +1,71 @@
+{
+  "generated_at": "2026-05-03T03:35:00",
+  "elapsed_seconds": 0.28,
+  "datasets": {
+    "exchange_rates": {
+      "filas": 4384,
+      "columnas": [
+        "date",
+        "base",
+        "currency",
+        "rate",
+        "anio",
+        "mes"
+      ]
+    },
+    "tarifas_oficiales": {
+      "filas": 22,
+      "columnas": [
+        "circuito",
+        "categoria",
+        "tipo_visitante",
+        "tarifa_pen",
+        "vigencia_desde",
+        "fuente",
+        "nivel_jerarquia"
+      ]
+    },
+    "visitantes_mapi": {
+      "filas": 178,
+      "columnas": [
+        "anio",
+        "mes",
+        "fecha",
+        "nacionalidad",
+        "visitantes",
+        "fuente",
+        "excede_aforo",
+        "mes_nombre"
+      ]
+    },
+    "turismo_receptivo": {
+      "filas": 1068,
+      "columnas": [
+        "anio",
+        "mes",
+        "pais_origen",
+        "turistas",
+        "continente"
+      ]
+    },
+    "mapi_consolidado": {
+      "filas": 178,
+      "columnas": [
+        "anio",
+        "mes",
+        "fecha",
+        "nacionalidad",
+        "visitantes",
+        "fuente",
+        "excede_aforo",
+        "mes_nombre",
+        "tc_pen_promedio",
+        "turistas_peru",
+        "tarifa_referencial_pen",
+        "tarifa_referencial_usd",
+        "ingreso_estimado_pen",
+        "captura_mercado_pct"
+      ]
+    }
+  }
+}
